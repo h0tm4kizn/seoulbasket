@@ -3,16 +3,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <style>
       body {
         font-family: "Inter", sans-serif !important;
@@ -43,7 +38,7 @@
         border-color: var(--red) !important;
         transform: scale(1.05);
       }
-      .bag-button:hover strong {
+      .bag-button:hover strong, .bag-button:hover b {
         background-color: var(--red) !important;
         color: white !important;
       }
@@ -57,14 +52,20 @@
         border-radius: 50%;
         width: 50px;
         height: 50px;
-        font-size: 20px;
+        font-size: 24px;
         cursor: pointer;
-        display: none;
-        z-index: 1000;
-        box-shadow: 0 4px 6px rgba(0,0,0,0.3);
-        transition: background-color 0.2s, transform 0.2s;
-        align-items: center;
+        display: flex;
         justify-content: center;
+        align-items: center;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        opacity: 0;
+        transition: opacity 0.3s ease, transform 0.3s ease;
+        transform: translateY(100px);
+        z-index: 1000;
+      }
+      #scrollToTopBtn.show {
+        opacity: 1;
+        transform: translateY(0);
       }
       #scrollToTopBtn:hover {
         transform: scale(1.1);
@@ -73,7 +74,7 @@
     <link rel="preload" as="image" href="/market-hero.jpg" />
     <link
       rel="stylesheet"
-      href="/_next/static/chunks/05d2qt38.~14-.css"
+      href="/_next/static/chunks/0kkxls5yuzw2e.css"
       data-precedence="next"
     />
     <link
@@ -82,14 +83,16 @@
       fetchpriority="low"
       href="/_next/static/chunks/0ht900cau6_ur.js"
     />
-    <script src="/_next/static/chunks/0t2z5hkh7v~~b.js" async=""></script>
+    <script src="/_next/static/chunks/0dgq26a5_oy.a.js" async=""></script>
     <script src="/_next/static/chunks/07lhk_q6pmm3r.js" async=""></script>
+    <script src="/_next/static/chunks/0au83~zq0~0pf.js" async=""></script>
     <script
-      src="/_next/static/chunks/turbopack-0cek.dh0dqtgy.js"
+      src="/_next/static/chunks/turbopack-0~j41zb~v.xm9.js"
       async=""
     ></script>
-    <script src="/_next/static/chunks/0dbhjjzl8qfwv.js" async=""></script>
-    <script src="/_next/static/chunks/0nqfify3_hmah.js" async=""></script>
+    <script src="/_next/static/chunks/01xlw8hd842-c.js" async=""></script>
+    <script src="/_next/static/chunks/0d3shmwh5_nmn.js" async=""></script>
+    <script src="/_next/static/chunks/0_kfe5dov2n3c.js" async=""></script>
     <title>Seoul Basket | Korean groceries, delivered locally</title>
     <meta
       name="description"
@@ -127,7 +130,7 @@
         <nav aria-label="Main navigation">
           <a href="#boxes">Boxes</a><a href="#catalogue">K-grocery</a
           ><a href="#alcohol">18+ preview</a><a href="#delivery">Delivery</a
-          ><a href="#contact">Contact</a>
+          ><a href="#contact">Contact</a><a href="/policies/">Policies</a>
         </nav>
         <button
           class="bag-button"
@@ -1164,9 +1167,7 @@
             </div>
           </div>
           <form class="postcode-card">
-            <span class="map-pin"
-              ><i class="fa-solid fa-location-crosshairs"></i
-            ></span>
+            <span class="map-pin">⌖</span>
             <p>CHECK THE PREVIEW ZONE</p>
             <h3>Where should we bring it?</h3>
             <label for="postcode">Australian postcode</label>
@@ -1361,7 +1362,7 @@
               ><svg viewBox="0 0 20 20" aria-hidden="true">
                 <path d="M4 10h11M11 5l5 5-5 5"></path></svg
             ></a>
-            <p>ABN 92 692 736 128</p>
+            <p>ABN 41 124 876 229</p>
           </div>
         </div>
       </section>
@@ -1380,7 +1381,7 @@
           <div>
             <h3>Contact</h3>
             <p>Seoul Basket</p>
-            <p>ABN 92 692 736 128</p>
+            <p>ABN 41 124 876 229</p>
             <a href="mailto:seoul8@pm.me"><i class="fa-solid fa-envelope" style="margin-right: 8px;"></i> seoul8@pm.me</a>
             <a href="tel:+61460088888"><i class="fa-solid fa-phone" style="margin-right: 8px;"></i> 0460 088 888</a>
             <p><i class="fa-solid fa-location-dot" style="margin-right: 8px;"></i> 888 Collins Street, Docklands VIC 3008</p>
@@ -1393,11 +1394,12 @@
             ><a href="#delivery">Delivery zones</a>
           </div>
           <div>
-            <h3>Policies</h3>
-            <button type="button">Terms</button
-            ><button type="button">Refunds</button
-            ><button type="button">Privacy</button
-            ><button type="button">Delivery</button>
+            <h3><a href="/policies/">Policies</a></h3>
+            <a href="/terms/">Terms</a><a href="/refunds/">Refunds</a
+            ><a href="/privacy/">Privacy</a><a href="/delivery/">Delivery</a
+            ><a href="/downloads/Seoul-Basket-Policies.pdf" download=""
+              >Download PDF</a
+            >
           </div>
           <div>
             <h3>Transparency</h3>
@@ -1410,7 +1412,7 @@
           </div>
         </div>
         <div class="shell footer-bottom">
-          <p>© 2026 Seoul Basket · ABN 92 692 736 128</p>
+          <p>© 2026 Seoul Basket · ABN 41 124 876 229</p>
           <p>Pre-launch demonstration · No payment functionality</p>
         </div>
       </footer>
@@ -1427,13 +1429,13 @@
     <script>
       self.__next_f.push([
         1,
-        '1:"$Sreact.fragment"\n2:I[39756,["/_next/static/chunks/0dbhjjzl8qfwv.js"],"default"]\n3:I[37457,["/_next/static/chunks/0dbhjjzl8qfwv.js"],"default"]\n4:I[47257,["/_next/static/chunks/0dbhjjzl8qfwv.js"],"ClientPageRoot"]\n5:I[31713,["/_next/static/chunks/0dbhjjzl8qfwv.js","/_next/static/chunks/0nqfify3_hmah.js"],"default"]\n8:I[97367,["/_next/static/chunks/0dbhjjzl8qfwv.js"],"OutletBoundary"]\n9:"$Sreact.suspense"\nb:I[97367,["/_next/static/chunks/0dbhjjzl8qfwv.js"],"ViewportBoundary"]\nd:I[97367,["/_next/static/chunks/0dbhjjzl8qfwv.js"],"MetadataBoundary"]\nf:I[68027,["/_next/static/chunks/0dbhjjzl8qfwv.js"],"default",1]\n:HL["/_next/static/chunks/05d2qt38.~14-.css","style"]\n',
+        '1:"$Sreact.fragment"\n2:I[39756,["/_next/static/chunks/01xlw8hd842-c.js","/_next/static/chunks/0d3shmwh5_nmn.js"],"default"]\n3:I[37457,["/_next/static/chunks/01xlw8hd842-c.js","/_next/static/chunks/0d3shmwh5_nmn.js"],"default"]\n4:I[47257,["/_next/static/chunks/01xlw8hd842-c.js","/_next/static/chunks/0d3shmwh5_nmn.js"],"ClientPageRoot"]\n5:I[31713,["/_next/static/chunks/01xlw8hd842-c.js","/_next/static/chunks/0d3shmwh5_nmn.js","/_next/static/chunks/0_kfe5dov2n3c.js"],"default"]\n8:I[97367,["/_next/static/chunks/01xlw8hd842-c.js","/_next/static/chunks/0d3shmwh5_nmn.js"],"OutletBoundary"]\n9:"$Sreact.suspense"\nb:I[97367,["/_next/static/chunks/01xlw8hd842-c.js","/_next/static/chunks/0d3shmwh5_nmn.js"],"ViewportBoundary"]\nd:I[97367,["/_next/static/chunks/01xlw8hd842-c.js","/_next/static/chunks/0d3shmwh5_nmn.js"],"MetadataBoundary"]\nf:I[68027,["/_next/static/chunks/01xlw8hd842-c.js","/_next/static/chunks/0d3shmwh5_nmn.js"],"default",1]\n:HL["/_next/static/chunks/0kkxls5yuzw2e.css","style"]\n',
       ]);
     </script>
     <script>
       self.__next_f.push([
         1,
-        '0:{"P":null,"c":["",""],"q":"","i":false,"f":[[["",{"children":["__PAGE__",{}]},"$undefined","$undefined",16],[["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/05d2qt38.~14-.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/0dbhjjzl8qfwv.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en-AU","children":["$","body",null,{"children":["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\\"Segoe UI\\",Roboto,Helvetica,Arial,sans-serif,\\"Apple Color Emoji\\",\\"Segoe UI Emoji\\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}]]}],{"children":[["$","$1","c",{"children":[["$","$L4",null,{"Component":"$5","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@6","$@7"]}}],[["$","script","script-0",{"src":"/_next/static/chunks/0nqfify3_hmah.js","async":true,"nonce":"$undefined"}]],["$","$L8",null,{"children":["$","$9",null,{"name":"Next.MetadataOutlet","children":"$@a"}]}]]}],{},null,false,null]},null,false,null],["$","$1","h",{"children":[null,["$","$Lb",null,{"children":"$Lc"}],["$","div",null,{"hidden":true,"children":["$","$Ld",null,{"children":["$","$9",null,{"name":"Next.Metadata","children":"$Le"}]}]}],null]}],false]],"m":"$undefined","G":["$f",[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/05d2qt38.~14-.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"h":null,"s":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"HYo-zr1rbPjQ8V4DW0zmi"}\n',
+        '0:{"P":null,"c":["",""],"q":"","i":false,"f":[[["",{"children":["__PAGE__",{}]},"$undefined","$undefined",16],[["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0kkxls5yuzw2e.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/01xlw8hd842-c.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/0d3shmwh5_nmn.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en-AU","children":["$","body",null,{"children":["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\\"Segoe UI\\",Roboto,Helvetica,Arial,sans-serif,\\"Apple Color Emoji\\",\\"Segoe UI Emoji\\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}]]}],{"children":[["$","$1","c",{"children":[["$","$L4",null,{"Component":"$5","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@6","$@7"]}}],[["$","script","script-0",{"src":"/_next/static/chunks/0_kfe5dov2n3c.js","async":true,"nonce":"$undefined"}]],["$","$L8",null,{"children":["$","$9",null,{"name":"Next.MetadataOutlet","children":"$@a"}]}]]}],{},null,false,null]},null,false,null],["$","$1","h",{"children":[null,["$","$Lb",null,{"children":"$Lc"}],["$","div",null,{"hidden":true,"children":["$","$Ld",null,{"children":["$","$9",null,{"name":"Next.Metadata","children":"$Le"}]}]}],null]}],false]],"m":"$undefined","G":["$f",[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0kkxls5yuzw2e.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"h":null,"s":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"IkLIBU8svu_klEnfK5Fof"}\n',
       ]);
     </script>
     <script>
@@ -1451,40 +1453,27 @@
     <script>
       self.__next_f.push([
         1,
-        '10:I[27201,["/_next/static/chunks/0dbhjjzl8qfwv.js"],"IconMark"]\na:null\ne:[["$","title","0",{"children":"Seoul Basket | Korean groceries, delivered locally"}],["$","meta","1",{"name":"description","content":"Korean ramyun, snacks, pantry essentials and freezer favourites for local partner delivery in selected Australian metro areas."}],["$","meta","2",{"name":"application-name","content":"Seoul Basket"}],["$","meta","3",{"name":"keywords","content":"Korean groceries,Korean snacks,ramyun,local grocery delivery,Australia"}],["$","meta","og:title",{"property":"og:title","content":"Seoul Basket | Korean groceries, delivered locally"}],["$","meta","og:description",{"property":"og:description","content":"Korean ramyun, snacks, pantry essentials and freezer favourites for local partner delivery in selected Australian metro areas."}],["$","meta","og:image",{"property":"og:image","content":"https://seoulbasket.com.au/Seoul%20Basket.webp"}],["$","meta","og:url",{"property":"og:url","content":"https://seoulbasket.com.au/"}],["$","meta","og:type",{"property":"og:type","content":"website"}],["$","meta","og:site_name",{"property":"og:site_name","content":"Seoul Basket"}],["$","link","4",{"rel":"icon","href":"/favicon.svg"}],["$","$L10","5",{}]]\n',
+        '10:I[27201,["/_next/static/chunks/01xlw8hd842-c.js","/_next/static/chunks/0d3shmwh5_nmn.js"],"IconMark"]\na:null\ne:[["$","title","0",{"children":"Seoul Basket | Korean groceries, delivered locally"}],["$","meta","1",{"name":"description","content":"Korean ramyun, snacks, pantry essentials and freezer favourites for local partner delivery in selected Australian metro areas."}],["$","meta","2",{"name":"application-name","content":"Seoul Basket"}],["$","meta","3",{"name":"keywords","content":"Korean groceries,Korean snacks,ramyun,local grocery delivery,Australia"}],["$","meta","og:title",{"property":"og:title","content":"Seoul Basket | Korean groceries, delivered locally"}],["$","meta","og:description",{"property":"og:description","content":"Korean ramyun, snacks, pantry essentials and freezer favourites for local partner delivery in selected Australian metro areas."}],["$","meta","og:image",{"property":"og:image","content":"https://seoulbasket.com.au/Seoul%20Basket.webp"}],["$","meta","og:url",{"property":"og:url","content":"https://seoulbasket.com.au/"}],["$","meta","og:type",{"property":"og:type","content":"website"}],["$","meta","og:site_name",{"property":"og:site_name","content":"Seoul Basket"}],["$","link","4",{"rel":"icon","href":"/favicon.svg"}],["$","$L10","5",{}]]\n',
       ]);
     </script>
     <script>
-      document.addEventListener("DOMContentLoaded", function () {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add("is-visible");
-              }
-            });
-          },
-          { threshold: 0.1 },
-        );
-        document.querySelectorAll("section").forEach((section) => {
-          observer.observe(section);
-        });
-      });
-    </script>
-    <script>
-      setTimeout(function() {
-        var btn = document.createElement('button');
+      setTimeout(() => {
+        const btn = document.createElement('button');
         btn.id = 'scrollToTopBtn';
-        btn.setAttribute('aria-label', 'Scroll to top');
         btn.innerHTML = '<i class="fa-solid fa-arrow-up"></i>';
-        btn.onclick = function() { window.scrollTo({top: 0, behavior: 'smooth'}); };
+        btn.setAttribute('aria-label', 'Scroll to top');
+        
+        btn.onclick = function() {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+        
         document.body.appendChild(btn);
 
         window.addEventListener('scroll', function() {
           if (window.scrollY > 300) {
-            btn.style.display = 'flex';
+            btn.classList.add('show');
           } else {
-            btn.style.display = 'none';
+            btn.classList.remove('show');
           }
         });
       }, 1000);
